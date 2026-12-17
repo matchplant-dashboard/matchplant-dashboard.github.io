@@ -140,13 +140,13 @@ main > .install::before { background: var(--seed); }
 .walkthrough { padding-block: 45px 70px; background: var(--paper); }
 .walkthrough-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
 .walkthrough-copy h2 { max-width: 15ch; margin: 11px 0 18px; color: var(--ink); font-size: clamp(2.25rem, 3.05vw, 2.75rem); line-height: 1.13; letter-spacing: -.03em; }
-.walkthrough-copy p { max-width: 37ch; margin: 0 0 22px; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
-.walkthrough-duration { color: var(--green); font: .8125rem/1.4 var(--font-data); }
+.walkthrough-copy p { max-width: 37ch; margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
 .walkthrough-player { position: relative; overflow: hidden; border-radius: 15px; background: var(--ink); }
-.walkthrough-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); color: var(--white); object-fit: contain; }
-.walkthrough-play { position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 13px 20px; border: 1px solid #ffffffb0; border-radius: 10px; background: #15352de8; color: var(--white); font-weight: 600; cursor: pointer; transform: translate(-50%, -50%); white-space: nowrap; }
-.walkthrough-play[hidden] { display: none; }
-.walkthrough-play:hover { background: var(--ink); }
+.walkthrough-facade { position: relative; display: block; color: var(--white); text-decoration: none; }
+.walkthrough-facade:focus-visible { outline-offset: -4px; }
+.walkthrough-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); color: var(--white); object-fit: contain; }
+.walkthrough-play { position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 13px 20px; border: 1px solid #ffffffb0; border-radius: 10px; background: #15352de8; color: var(--white); font-weight: 600; transform: translate(-50%, -50%); white-space: nowrap; }
+.walkthrough-facade:hover .walkthrough-play { background: var(--ink); }
 
 .install { padding-block: 68px 76px; background: var(--ink); color: var(--white); }
 .install .eyebrow { color: var(--seed); }

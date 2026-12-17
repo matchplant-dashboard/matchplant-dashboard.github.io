@@ -36,9 +36,9 @@ Python downloads if Python is missing.
 
 ## Files
 
-- `index.html`: the page markup and tools slider.
+- `index.html`: the page markup.
 - `styles.css`: the responsive layout and typography.
-- `app.js`: the hero-video playback fallback.
+- `app.js`: the hero-video playback fallback, tools slider, and walkthrough YouTube embed.
 - `media/`: the detection video, tool screenshots, and logo used by the page.
 - `media/fonts/`: IBM Plex Sans fonts and their Open Font License.
 
