@@ -1,39 +1,38 @@
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
 const heroVideo = document.querySelector(".hero-photo");
 const videoPlayButton = document.querySelector(".video-play");
 
 if (heroVideo && videoPlayButton) {
-  // Muted inline playback is eligible for browser autoplay. The button gives
-  // visitors a way to start the preview if their browser blocks autoplay or
-  // if they prefer reduced motion.
+  // Muted inline playback is eligible for browser autoplay on page load.
+  // The button stays hidden unless the browser explicitly blocks autoplay.
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
+  heroVideo.playsInline = true;
+  heroVideo.autoplay = true;
 
   async function startHeroVideo() {
     try {
       await heroVideo.play();
       videoPlayButton.hidden = true;
     } catch (error) {
-      videoPlayButton.hidden = false;
+      if (error && error.name === "NotAllowedError") {
+        videoPlayButton.hidden = false;
+      }
     }
   }
 
   videoPlayButton.addEventListener("click", startHeroVideo);
   heroVideo.addEventListener("playing", () => { videoPlayButton.hidden = true; });
-  heroVideo.addEventListener("pause", () => {
-    if (!document.hidden && !heroVideo.ended) videoPlayButton.hidden = false;
+  heroVideo.addEventListener("loadeddata", () => {
+    if (heroVideo.paused) startHeroVideo();
+  });
+  heroVideo.addEventListener("canplay", () => {
+    if (heroVideo.paused) startHeroVideo();
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && heroVideo.paused && !reducedMotion.matches) startHeroVideo();
+    if (!document.hidden && heroVideo.paused) startHeroVideo();
   });
 
-  if (reducedMotion.matches) {
-    heroVideo.pause();
-    videoPlayButton.hidden = false;
-  } else {
-    startHeroVideo();
-  }
+  startHeroVideo();
 }
 
 const slider = document.querySelector(".slider");
@@ -95,9 +94,33 @@ if (slider) {
 const walkthroughFacade = document.querySelector(".walkthrough-facade");
 
 if (walkthroughFacade) {
+  const videoId = walkthroughFacade.dataset.youtubeId;
+  const thumbnail = walkthroughFacade.querySelector("img");
+
+  if (videoId && thumbnail) {
+    const fallbacks = [
+      `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`,
+      "media/dashboard-walkthrough-poster.jpg"
+    ];
+    let fallbackIndex = 0;
+
+    function useNextThumbnail() {
+      if (fallbackIndex < fallbacks.length) {
+        thumbnail.src = fallbacks[fallbackIndex++];
+      }
+    }
+
+    thumbnail.addEventListener("error", useNextThumbnail);
+    thumbnail.addEventListener("load", () => {
+      // YouTube returns a 120x90 placeholder if maxresdefault.jpg is unavailable.
+      if (thumbnail.naturalWidth <= 120 && fallbackIndex === 0) {
+        useNextThumbnail();
+      }
+    });
+  }
+
   walkthroughFacade.addEventListener("click", (event) => {
-    const videoId = walkthroughFacade.dataset.youtubeId;
-    if (!videoId) return;
+    if (!videoId || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
 
     const iframe = document.createElement("iframe");

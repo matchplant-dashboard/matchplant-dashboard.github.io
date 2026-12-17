@@ -144,7 +144,7 @@ main > .install::before { background: var(--seed); }
 .walkthrough-player { position: relative; overflow: hidden; border-radius: 15px; background: var(--ink); }
 .walkthrough-facade { position: relative; display: block; color: var(--white); text-decoration: none; }
 .walkthrough-facade:focus-visible { outline-offset: -4px; }
-.walkthrough-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); color: var(--white); object-fit: contain; }
+.walkthrough-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); color: var(--white); object-fit: cover; }
 .walkthrough-play { position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 13px 20px; border: 1px solid #ffffffb0; border-radius: 10px; background: #15352de8; color: var(--white); font-weight: 600; transform: translate(-50%, -50%); white-space: nowrap; }
 .walkthrough-facade:hover .walkthrough-play { background: var(--ink); }
 
